@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+}
+
+/* Emerald Trust palette — same colors as the Safar Saathi Client Portal:
+   warm cream, deep emerald green, burnt orange, off-white cards, tan
+   borders. Light mode is unchanged; dark mode (toggled in the header,
+   remembered on this device) keeps the same identity on a deep
+   green/charcoal ground with cream text and brighter emerald/orange
+   accents so text stays readable. */
+:root {
+  color-scheme: light;
+  --bg: #faf3e3;
+  --surface: #fffdf7;
+  --surface-alt: #f3ead2;
+  --text: #173b27;
+  --dim: #5b7263;
+  --border: #e3d5b8;
+  --accent: #0e5c38;
+  --accent-soft: #e4f2e8;
+  --on-accent: #fdf6e3;
+  --orange: #e06a1b;
+  --orange-soft: #fbe9d7;
+  --on-orange: #ffffff;
+  --red: #b3261e;
+  --red-soft: #fbe9e7;
+  --on-red: #ffffff;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1a13;
+  --surface: #152a1f;
+  --surface-alt: #1e3a2b;
+  --text: #f7ecd2;
+  --dim: #b3c6b2;
+  --border: #2e4d39;
+  --accent: #3cb371;
+  --accent-soft: #173d28;
+  --on-accent: #07160e;
+  --orange: #ffb26b;
+  --orange-soft: #3d2a16;
+  --on-orange: #2a1503;
+  --red: #ff9a8a;
+  --red-soft: #3d1e1a;
+  --on-red: #2b0f0c;
+}
+
+body { background-color: var(--bg); color: var(--text); transition: background-color 0.25s ease, color 0.25s ease; }
+input, select, textarea { color: var(--text); }
+input::placeholder, textarea::placeholder { color: var(--dim); opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}
+
+.urdu { font-family: "Noto Nastaliq Urdu", serif; line-height: 2; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* Quick, smooth motion: tab screens fade/slide, pop-ups pop in and out,
+   buttons respond to hover/press. All short so nothing feels slow. */
+@keyframes ss-fade-slide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ss-pop-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes ss-pop-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(10px) scale(0.98); } }
+@keyframes ss-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ss-overlay-out { from { opacity: 1; } to { opacity: 0; } }
+.anim-page { animation: ss-fade-slide 0.28s ease both; }
+.anim-pop { animation: ss-pop-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pop-out { animation: ss-pop-out 0.18s ease both; }
+.anim-overlay { animation: ss-overlay-in 0.2s ease both; }
+.anim-overlay-out { animation: ss-overlay-out 0.18s ease both; }
+
+button { transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, filter 0.15s ease; }
+@media (hover: hover) {
+  button:not(:disabled):hover { filter: brightness(1.06); }
+}
+button:not(:disabled):active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-page, .anim-pop, .anim-pop-out, .anim-overlay, .anim-overlay-out { animation: none; }
+  button { transition: none; }
+  button:not(:disabled):active { transform: none; }
+}

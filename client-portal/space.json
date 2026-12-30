@@ -1,0 +1,8 @@
+{
+  "description": "A client portal for Safar Saathi ration requests and donations for Karachi families, connected to a separate admin portal.",
+  "entry": "client/dist/index.html",
+  "name": "Safar Saathi Client Portal",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "safar-saathi-client-portal"
+}

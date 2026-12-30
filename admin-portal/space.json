@@ -1,0 +1,8 @@
+{
+  "description": "An admin portal for the Safar Saathi ration-request and donation project, for managing requests, donors, verification, and delivery or rejection decisions.",
+  "entry": "client/dist/index.html",
+  "name": "Safar Saathi Admin Portal",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "safar-saathi-admin-portal"
+}

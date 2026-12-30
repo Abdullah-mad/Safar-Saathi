@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* Emerald Trust — light theme, exact copy of the shared Safar Saathi
+   Client View Demo: warm cream, deep emerald, burnt orange. */
+:root {
+  color-scheme: light;
+  --bg: #faf3e3;
+  --surface: #fffdf7;
+  --surface-2: #f3ead2;
+  --text: #173b27;
+  --dim: #5b7263;
+  --border: #e3d5b8;
+  --accent: #0e5c38;
+  --accent-deep: #0a3d26;
+  --on-accent: #fdf6e3;
+  --orange: #e06a1b;
+  --orange-deep: #c2540f;
+  --on-orange: #fff7ea;
+  --mint: #e4f2e8;
+  --danger: #b3261e;
+  --radius: 22px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(#e8dcc0 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+}
+
+.font-display {
+  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+}
+
+.font-rtl {
+  font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", serif;
+  line-height: 1.95;
+}
+.font-rtl :where(h1, h2, h3, p, span, button, label, dt, dd, li, summary, a, div) {
+  line-height: 1.95;
+}
+.font-rtl input,
+.font-rtl select,
+.font-rtl textarea {
+  font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", serif;
+  line-height: 1.8;
+}
+.font-rtl .slip-modal :where(h2, p, span, button, label, dt, dd, div) {
+  line-height: 1.8;
+}
+
+/* Phone tap targets: at least 44px tall for primary controls. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+}
+
+/* Ask Saathi chat pop-up animation */
+@keyframes saathi-pop {
+  0% { opacity: 0; transform: translateY(30px) scale(0.8); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes saathi-pop-out {
+  to { opacity: 0; transform: translateY(26px) scale(0.85); }
+}
+@keyframes saathi-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes saathi-fade-out { to { opacity: 0; } }
+.saathi-pop { animation: saathi-pop 0.38s cubic-bezier(0.21, 1.02, 0.55, 1.15) both; transform-origin: bottom center; }
+.saathi-pop-out { animation: saathi-pop-out 0.22s ease-in both; transform-origin: bottom center; }
+.saathi-fade { animation: saathi-fade 0.25s ease both; }
+.saathi-fade-out { animation: saathi-fade-out 0.22s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .saathi-pop, .saathi-pop-out, .saathi-fade, .saathi-fade-out { animation: none; }
+}
+
+/* Tab switch animation: screen fades/slides in, nav pill slides */
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.screen-in { animation: screen-in 0.32s ease-out both; }
+.tab-pill { transition: transform 0.38s cubic-bezier(0.3, 1.25, 0.5, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .screen-in { animation: none; }
+  .tab-pill { transition: none; }
+}
+
+/* Dark mode — deep green/charcoal, cream text, emerald + orange accents.
+   Light mode above is unchanged. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1e14;
+  --surface: #122b1c;
+  --surface-2: #1a3a27;
+  --text: #f3ead2;
+  --dim: #b9c9b4;
+  --border: #2c4a38;
+  --accent: #1d7a4a;
+  --accent-deep: #081f13;
+  --on-accent: #fdf6e3;
+  --orange: #e06a1b;
+  --orange-deep: #ffa25e;
+  --on-orange: #fff7ea;
+  --mint: #1d4030;
+  --danger: #ff8a7a;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+[data-theme="dark"] body {
+  background-color: var(--bg);
+  background-image: radial-gradient(#1d3a29 1.1px, transparent 1.1px);
+}
+/* accent-deep / accent / orange-deep are also used as heading text colors */
+[data-theme="dark"] [class~="text-[var(--accent-deep)]"] { color: #a8d8ba !important; }
+[data-theme="dark"] [class~="text-[var(--accent)]"] { color: #5fce8f !important; }
+/* Hardcoded light surfaces */
+[data-theme="dark"] [class~="bg-white"] { background-color: #1c3d2a !important; }
+[data-theme="dark"] [class~="bg-[#fffdf7]"] { background-color: #122b1c !important; }
+[data-theme="dark"] [class~="bg-[#fdf6e3]"] { background-color: #24382a !important; }
+[data-theme="dark"] .tab-pill { background-color: #fdf6e3 !important; }
+[data-theme="dark"] .toggle-knob { background-color: #ffffff !important; }
+[data-theme="dark"] [class~="bg-[#faf3e3]"] { background-color: #0e2417 !important; }
+[data-theme="dark"] [class~="bg-[#faf3e3]/97"] { background-color: rgba(11, 30, 20, 0.97) !important; }
+[data-theme="dark"] [class~="bg-[#fdeeda]"] { background-color: #3a2c17 !important; }
+[data-theme="dark"] [class~="bg-[#fdf0e2]"] { background-color: #33271a !important; }
+[data-theme="dark"] [class~="bg-[#fdecea]"] { background-color: #3d1a16 !important; }
+[data-theme="dark"] [class~="bg-[#e7dfd3]"] { background-color: #2a3a2e !important; }
+[data-theme="dark"] [class~="bg-[#e7dcc0]"] { background-color: #33503c !important; }
+[data-theme="dark"] [class~="bg-[#d9fdd3]"] { background-color: #14532d !important; }
+/* Hardcoded dark text on light surfaces */
+[data-theme="dark"] [class~="text-[#3f5a48]"] { color: #b9d3c0 !important; }
+[data-theme="dark"] [class~="text-[#1c2b21]"] { color: #f3ead2 !important; }
+[data-theme="dark"] [class~="text-[#2c4a38]"] { color: #cfe3d4 !important; }
+[data-theme="dark"] [class~="text-[#7a8a7f]"] { color: #a9bda9 !important; }
+[data-theme="dark"] [class~="text-[#7a1a14]"] { color: #ffb4a8 !important; }
+[data-theme="dark"] [class~="text-[#7a3c0d]"] { color: #ffcf9e !important; }
+[data-theme="dark"] .tab-selected { color: #0a3d26 !important; }
